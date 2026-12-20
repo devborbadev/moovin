@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovin | Visão geral</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html">Moovin<span>.</span></a>
+    <span class="side-label">FINANÇAS PESSOAIS</span>
+    <span class="side-item active">Visão geral</span>
+    <div class="side-bottom">SEU DINHEIRO EM BOAS MÃOS.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span id="current-date"></span>
+      <div class="user-area">
+        <span id="user-name">Carregando...</span>
+        <button id="logout-button" type="button">Sair</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <span class="eyebrow">SEU PLANEJAMENTO FINANCEIRO</span>
+        <h1>Seu dinheiro,<br>organizado.</h1>
+        <p id="welcome-message">Acompanhe suas movimentações em um só lugar.</p>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="balance">
+        <span>Saldo disponível</span>
+        <h2 id="balance">R$ 0,00</h2>
+        <small>Resultado das suas movimentações</small>
+      </div>
+      <div class="mini-card">
+        <span>Entradas</span>
+        <strong id="income">R$ 0,00</strong>
+      </div>
+      <div class="mini-card">
+        <span>Saídas</span>
+        <strong id="expense">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="form-section">
+        <div class="section-heading">
+          <span class="eyebrow">NOVA MOVIMENTAÇÃO</span>
+          <h2>O que aconteceu?</h2>
+        </div>
+        <form id="transaction-form">
+          <label for="description">Descrição</label>
+          <input id="description" type="text" placeholder="Ex.: Mercado, salário..." maxlength="150" required>
+          <div class="field-row">
+            <div>
+              <label for="amount">Valor (R$)</label>
+              <input id="amount" type="number" placeholder="0,00" min="0.01" step="0.01" required>
+            </div>
+            <div>
+              <label for="type">Movimentação</label>
+              <select id="type" required>
+                <option value="income">Entrada</option>
+                <option value="expense">Saída</option>
+              </select>
+            </div>
+          </div>
+          <label for="category">Categoria</label>
+          <select id="category" required>
+            <option>Alimentação</option>
+            <option>Transporte</option>
+            <option>Moradia</option>
+            <option>Estudos</option>
+            <option>Lazer</option>
+            <option>Salário</option>
+            <option>Saúde</option>
+            <option>Compras</option>
+            <option>Outros</option>
+          </select>
+          <label for="date">Data</label>
+          <input id="date" type="date" required>
+          <button id="submit-transaction" type="submit">Registrar movimentação <span>↗</span></button>
+          <p id="transaction-message" role="status"></p>
+        </form>
+      </div>
+
+      <div class="history-section">
+        <div class="section-heading">
+          <span class="eyebrow">SEU HISTÓRICO</span>
+          <h2>Para onde foi?</h2>
+        </div>
+        <nav class="filters" aria-label="Filtrar movimentações">
+          <button type="button" class="filter active" data-filter="all">Tudo</button>
+          <button type="button" class="filter" data-filter="income">Entradas</button>
+          <button type="button" class="filter" data-filter="expense">Saídas</button>
+        </nav>
+        <div id="transaction-list" aria-live="polite">
+          <div class="empty-state">
+            <span>○</span>
+            <p>Ainda não tem nada por aqui.</p>
+            <small>Suas movimentações aparecerão neste espaço.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Moovin. Todos os direitos reservados.</p>
+      <span>Feito por Arthur Alves Borba</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
